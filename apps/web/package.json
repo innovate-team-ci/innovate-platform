@@ -16,10 +16,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.10",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
   },
-  "engines": { "node": ">=20.9.0" }
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }

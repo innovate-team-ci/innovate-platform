@@ -1,8 +1,12 @@
-# Netlify : le site est dans apps/web (dépôt en monorepo).
-# Les variables NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY se règlent dans l'interface Netlify, jamais ici.
+# Netlify : le site est dans apps/web (depot en monorepo).
+# Les variables NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY se reglent dans l'interface Netlify, jamais ici.
 [build]
   base = "apps/web"
   command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
