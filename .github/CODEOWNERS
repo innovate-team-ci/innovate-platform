@@ -1,0 +1,10 @@
+# Qui relit quoi. Chaque équipe doit avoir au moins l'accès « Write » au dépôt (voir docs/SETUP.md, étape GitHub).
+*                          @innovate-team-ci/developpement
+/supabase/                 @innovate-team-ci/base-de-donnees @innovate-team-ci/securite
+/.github/                  @innovate-team-ci/securite @innovate-team-ci/developpement
+/scripts/                  @innovate-team-ci/securite @innovate-team-ci/developpement
+/apps/web/app/globals.css  @innovate-team-ci/design
+/apps/web/public/          @innovate-team-ci/design
+/ia/                       @innovate-team-ci/ia
+/docs/                     @innovate-team-ci/communication @innovate-team-ci/developpement
+/README.md                 @innovate-team-ci/communication @innovate-team-ci/developpement

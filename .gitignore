@@ -1,0 +1,32 @@
+# Secrets : ne jamais commiter
+.env
+.env.*
+!.env.example
+**/config.php
+!**/config.sample.php
+*.pem
+*.key
+.supabase-db-password*
+
+# Outils
+node_modules/
+.next/
+out/
+.vercel/
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+Thumbs.db
+
+# Données et fichiers déposés par les utilisateurs (site PHP)
+apps/legacy-php/uploads/media/*
+!apps/legacy-php/uploads/media/index.html
+apps/legacy-php/uploads/private/*
+!apps/legacy-php/uploads/private/index.html
+!apps/legacy-php/uploads/private/.htaccess
+*.zip
+*.sqlite
+*.sql.gz

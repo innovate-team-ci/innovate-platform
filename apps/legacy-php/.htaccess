@@ -1,0 +1,82 @@
+# Innovate — sécurité et réglages Apache (hébergement PHP partagé).
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+# Anciens dossiers de travail : jamais accessibles, même s'ils sont encore sur le serveur.
+<IfModule mod_alias.c>
+  RedirectMatch 404 "(?i)^/(Innovate_Projet_Complet_PRO_V3|base-de-donnees)(/|$)"
+</IfModule>
+
+# Anciennes adresses (liens enregistrés, moteurs de recherche) : redirigées vers les pages actuelles.
+<IfModule mod_alias.c>
+  RedirectMatch 301 "^/abonnement\.php$" "/tarifs.php"
+  RedirectMatch 301 "^/admin-abonnements\.php$" "/admin/utilisateurs.php"
+  RedirectMatch 301 "^/admin-activite\.php$" "/admin/journal.php"
+  RedirectMatch 301 "^/admin-aide\.php$" "/admin/messages.php"
+  RedirectMatch 301 "^/admin-analytics\.php$" "/admin/index.php"
+  RedirectMatch 301 "^/admin-croissance\.php$" "/admin/index.php"
+  RedirectMatch 301 "^/admin-geographie\.php$" "/admin/index.php"
+  RedirectMatch 301 "^/admin-offres\.php$" "/admin/offres.php"
+  RedirectMatch 301 "^/admin-parametres\.php$" "/admin/parametres.php"
+  RedirectMatch 301 "^/admin-revenus\.php$" "/admin/demandes.php"
+  RedirectMatch 301 "^/admin-utilisateurs\.php$" "/admin/utilisateurs.php"
+  RedirectMatch 301 "^/assistant-ia\.php$" "/app/cv.php?view=assistant"
+  RedirectMatch 301 "^/favoris\.php$" "/app/candidatures.php"
+  RedirectMatch 301 "^/formations\.php$" "/actualites.php"
+  RedirectMatch 301 "^/lettres-motivation\.php$" "/app/lettres.php"
+  RedirectMatch 301 "^/mes-candidatures\.php$" "/app/candidatures.php"
+  RedirectMatch 301 "^/mes-documents\.php$" "/app/cv.php?view=documents"
+  RedirectMatch 301 "^/mon-compte\.php$" "/app/compte.php"
+  RedirectMatch 301 "^/mon-cv\.php$" "/app/cv.php"
+  RedirectMatch 301 "^/mon-profil\.php$" "/app/profil.php"
+  RedirectMatch 301 "^/notifications\.php$" "/app/notifications.php"
+  RedirectMatch 301 "^/offres-emploi\.php$" "/offres.php"
+  RedirectMatch 301 "^/parametres\.php$" "/app/compte.php"
+  RedirectMatch 301 "^/portal-admin-page\.php$" "/admin/index.php"
+  RedirectMatch 301 "^/portal-user-page\.php$" "/app/index.php"
+  RedirectMatch 301 "^/public-info\.php$" "/a-propos.php"
+  RedirectMatch 301 "^/studio-creatif\.php$" "/app/cv.php?view=studio"
+  RedirectMatch 301 "^/super-admin\.php$" "/admin/index.php"
+  RedirectMatch 301 "^/tableau-de-bord\.php$" "/app/index.php"
+</IfModule>
+
+# robots.txt et sitemap.xml sont produits par PHP (l'adresse du plan du site suit le domaine).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^robots\.txt$ robots.php [L]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^atelier\.html$ atelier.php [R=301,L]
+</IfModule>
+
+# Fichiers cachés, sauvegardes, bases de données et configuration.
+<FilesMatch "(?i)(^\.|^config\.php$|\.(sql|sqlite|zip|rar|7z|bak|old|log|ini|env|md)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(self), geolocation=()"
+  <FilesMatch "^(atelier\.php|sw\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+</IfModule>

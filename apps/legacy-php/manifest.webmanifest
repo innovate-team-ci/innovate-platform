@@ -1,0 +1,23 @@
+{
+  "name": "Innovate — Carrière & Opportunités",
+  "short_name": "Innovate",
+  "description": "CV, lettres de motivation, offres d’emploi et suivi des candidatures.",
+  "lang": "fr",
+  "id": "./index.php",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060b2a",
+  "theme_color": "#060b2a",
+  "icons": [
+    { "src": "assets/img/innovate-logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/innovate-logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/innovate-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mon CV", "url": "./app/cv.php" },
+    { "name": "Offres d’emploi", "url": "./offres.php" },
+    { "name": "Mes candidatures", "url": "./app/candidatures.php" }
+  ]
+}
