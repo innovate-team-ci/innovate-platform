@@ -44,4 +44,4 @@ jobs:
         run: npm ci
         working-directory: apps/web
       - name: Construire et deployer en production
-        run: npx --yes netlify-cli@latest deploy --prod
+        run: npx --yes netlify-cli@latest deploy --build --prod
